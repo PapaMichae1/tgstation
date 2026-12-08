@@ -136,6 +136,14 @@ ADMIN_VERB(get_key, R_ADMIN, "Get Key", "Teleport the player with the provided k
 		M.forceMove(get_turf(user))
 		BLACKBOX_LOG_ADMIN_VERB("Get Key")
 
+ADMIN_VERB(pick_random_player, R_ADMIN, "Pick Random Player", "Pick a random living player.", ADMIN_CATEGORY_GAME)
+	if(!length(GLOB.alive_player_list))
+		to_chat(user, span_warning("No living players found."))
+		return
+	var/mob/living/chosen = pick(GLOB.alive_player_list)
+	to_chat(user, span_notice("Random player: [ADMIN_LOOKUPFLW(chosen)] ([chosen.mind?.assigned_role?.title || "No job"]) at [AREACOORD(chosen)]"))
+	BLACKBOX_LOG_ADMIN_VERB("Pick Random Player")
+
 ADMIN_VERB_AND_CONTEXT_MENU(send_mob, R_ADMIN, "Send Mob", "Teleport the specified mob to an area of your choosing.", ADMIN_CATEGORY_GAME, /mob)
 	VERB_ARG_TYPED(jumper, VERB_ARG_TYPE_MOB, VERB_ARG_SOURCE_WORLD, /mob)
 	var/list/sorted_areas = get_sorted_areas()
